@@ -1,0 +1,511 @@
+@import url('variables.css');
+
+/* ═══════════════════════════════════════
+   ANALYTICS PAGE
+   (Self-contained — mirrors .lm-panel / .ai-panel visual language.
+   No edits made to live-monitor.css, ai-prediction.css or any other
+   existing file; every rule below is scoped to Analytics-only
+   selectors so nothing outside this page is affected.)
+   ═══════════════════════════════════════ */
+
+/* Page-visibility fix (same pattern already used in ai-prediction.css
+   for .lm-page): .an-page sets display:flex directly, which at equal
+   specificity with .page's display:none would keep Analytics visible
+   even when inactive. This scoped, higher-specificity override fixes
+   it without touching layout.css. */
+.page.an-page:not(.active) {
+  display: none;
+}
+
+.an-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ─── Shared panel shell (mirrors .lm-panel / .ai-panel) ─── */
+.an-panel {
+  background: linear-gradient(180deg, var(--bg-card) 0%, rgba(13, 19, 33, 0.6) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  position: relative;
+  min-width: 0;
+}
+
+.an-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.an-panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.an-panel-title .unit-tag {
+  font-size: 10.5px;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+/* ═══════════════════════════════════════
+   FILTER ROW
+   ═══════════════════════════════════════ */
+
+.an-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.an-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.an-filter-btn {
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.an-filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.an-filter-btn.active {
+  background: var(--color-blue);
+  color: #fff;
+  border-color: var(--color-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.an-filter-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.an-date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.an-date-range svg {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.an-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 12.5px;
+  font-weight: var(--font-semibold);
+  color: var(--color-blue-light);
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.an-export-btn:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);
+  transform: translateY(-1px);
+}
+
+.an-export-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ═══════════════════════════════════════
+   KPI STRIP (7 cards, single row)
+   ═══════════════════════════════════════ */
+
+.an-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* Neutralise live-monitor.css's nth-child(5/6/7) span-4 override so
+   all 7 cards stay equal width in this grid (same technique already
+   used by .ai-kpi-grid .kpi-card in ai-prediction.css). */
+.an-kpi-grid .kpi-card {
+  grid-column: auto;
+  padding: 14px 12px 16px;
+  gap: 10px;
+}
+
+.an-kpi-grid .kpi-title {
+  font-size: 9.5px;
+}
+
+.an-kpi-grid .kpi-number {
+  font-size: 21px;
+}
+
+.an-kpi-grid .kpi-icon-wrap {
+  width: 30px;
+  height: 30px;
+}
+
+.an-kpi-grid .kpi-icon-wrap svg {
+  width: 15px;
+  height: 15px;
+}
+
+.an-kpi-grid .kpi-sparkline {
+  height: 28px;
+}
+
+.an-kpi-grid .efficiency-gauge-wrap {
+  width: 72px;
+  height: 72px;
+}
+
+.an-kpi-grid .efficiency-gauge-score {
+  font-size: 19px;
+}
+
+/* ═══════════════════════════════════════
+   ROW: ENERGY CONSUMPTION + DISTRIBUTION + COST
+   Energy Consumption takes 50% width; Energy Distribution and
+   Cost Breakdown share the other 50% (25% each).
+   ═══════════════════════════════════════ */
+
+.an-row-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: var(--space-md);
+}
+
+.an-doughnut-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.an-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+/* ─── Doughnut cards (Energy Distribution / Cost Breakdown) ─── */
+.an-doughnut-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.an-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.an-dropdown-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.an-dropdown-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.an-doughnut-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  justify-content: center;
+}
+
+.an-doughnut-chart-wrap {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  flex-shrink: 0;
+}
+
+.an-doughnut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.an-doughnut-value {
+  font-size: 19px;
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.an-doughnut-unit {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  text-align: center;
+}
+
+.an-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.an-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.an-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--dot, var(--color-blue));
+  box-shadow: 0 0 6px var(--dot, var(--color-blue));
+}
+
+.an-legend-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+
+.an-legend-label {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.an-legend-value {
+  font-size: 11.5px;
+  color: var(--text-primary);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════
+   ROW: PEAK/OFF-PEAK + VOLTAGE + POWER TREND
+   ROW: DAILY COMPARISON + EFFICIENCY + SUMMARY
+   ═══════════════════════════════════════ */
+
+.an-row-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: var(--space-md);
+}
+
+.an-row-bottom {
+  display: grid;
+  grid-template-columns: 1.7fr 1.1fr 0.9fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: var(--space-md);
+}
+
+.an-chart-wrap--sm {
+  height: 220px;
+}
+
+.an-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.an-legend-swatch {
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.an-legend-swatch.peak     { background: #f43f5e; box-shadow: 0 0 6px #f43f5e; }
+.an-legend-swatch.offpeak  { background: var(--color-green); box-shadow: 0 0 6px var(--color-green); }
+.an-legend-swatch.current  { background: var(--color-blue); box-shadow: 0 0 6px var(--color-blue); }
+.an-legend-swatch.previous { background: var(--text-muted); box-shadow: none; }
+
+/* ─── Quick Summary panel ───
+   Placed here as a compact content-area panel rather than in the
+   global <aside class="sidebar">. The reference screenshot shows this
+   block inside the sidebar column, but the brief explicitly forbids
+   modifying the Sidebar ("Existing Sidebar stays exactly the same"),
+   so the same content/metrics are reproduced here inside the
+   Analytics content area instead — preserving the requested data and
+   visual language without touching a shared/global component. */
+.an-quick-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.an-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.an-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.an-summary-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--kpi-border, var(--border-hover));
+}
+
+.an-summary-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--kpi-border, var(--border-color));
+  color: var(--kpi-accent, var(--color-blue));
+  box-shadow: 0 0 10px var(--kpi-glow, transparent);
+}
+
+.an-summary-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.an-summary-row[data-color="blue"]   { --kpi-accent: var(--color-blue);   --kpi-glow: rgba(59,130,246,0.16);  --kpi-border: rgba(59,130,246,0.4); }
+.an-summary-row[data-color="green"]  { --kpi-accent: var(--color-green);  --kpi-glow: rgba(34,197,94,0.16);   --kpi-border: rgba(34,197,94,0.4); }
+.an-summary-row[data-color="purple"] { --kpi-accent: var(--color-purple); --kpi-glow: rgba(168,85,247,0.16);  --kpi-border: rgba(168,85,247,0.4); }
+.an-summary-row[data-color="pink"]   { --kpi-accent: #f43f5e;             --kpi-glow: rgba(244,63,94,0.16);   --kpi-border: rgba(244,63,94,0.4); }
+.an-summary-row[data-color="cyan"]   { --kpi-accent: var(--color-cyan);   --kpi-glow: rgba(6,182,212,0.16);   --kpi-border: rgba(6,182,212,0.4); }
+
+.an-summary-label {
+  flex: 1;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.an-summary-value {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE (desktop-first, conservative — self-contained,
+   no edits to responsive.css)
+   ═══════════════════════════════════════ */
+
+@media (max-width: 1500px) {
+  .an-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .an-row-main { grid-template-columns: 1fr; }
+  .an-doughnut-row { grid-template-columns: 1fr 1fr; }
+  .an-row-trio { grid-template-columns: 1fr; }
+  .an-row-bottom { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .an-doughnut-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .an-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .an-filter-row { flex-direction: column; align-items: stretch; }
+  .an-filter-right { justify-content: space-between; }
+}

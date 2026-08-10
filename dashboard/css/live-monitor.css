@@ -1,0 +1,561 @@
+@import url('variables.css');
+
+/* ─── Page-visibility fix ───
+   .lm-page sets display:flex directly, which ties with .page's
+   display:none at equal specificity — the later stylesheet wins,
+   so Live Monitor never actually hides behind other routed pages.
+   This scoped override (higher specificity) restores correct
+   hide/show behavior. Lives here (not ai-prediction.css) so Live
+   Monitor owns its own visibility behavior. */
+.page.lm-page:not(.active) {
+  display: none;
+}
+
+/* ═══════════════════════════════════════
+   LIVE MONITOR PAGE
+   ═══════════════════════════════════════ */
+
+.lm-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ─── Shared Panel Shell ─── */
+.lm-panel {
+  background: linear-gradient(180deg, var(--bg-card) 0%, rgba(13, 19, 33, 0.6) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  position: relative;
+}
+
+.lm-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.lm-panel-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.lm-panel-title .info-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════
+   SECTION 2 — KPI CARDS
+   ═══════════════════════════════════════ */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  row-gap: var(--space-xl);
+  column-gap: var(--space-md);
+}
+
+.kpi-card {
+  background: linear-gradient(160deg, var(--bg-card) 0%, rgba(13, 19, 33, 0.75) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: relative;
+  overflow: hidden;
+  grid-column: span 3;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+/* Row 2 now holds only 3 cards (Today's Cost, Power Factor, Efficiency
+   Score) after removing "Predicted Next 1 Hour" — widen them to span
+   the freed-up space evenly across the 12-column grid. */
+.kpi-card:nth-child(5),
+.kpi-card:nth-child(6),
+.kpi-card:nth-child(7) {
+  grid-column: span 4;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120px 90px at 20% 0%, var(--kpi-glow, rgba(59,130,246,0.14)), transparent 70%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--kpi-border, rgba(59, 130, 246, 0.45));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--kpi-border, rgba(59,130,246,0.35)) inset, var(--kpi-shadow, 0 0 24px rgba(59,130,246,0.18));
+}
+
+.kpi-card[data-color="blue"]   { --kpi-accent: var(--color-blue);   --kpi-accent-light: var(--color-blue-light);   --kpi-glow: rgba(59,130,246,0.16);  --kpi-border: rgba(59,130,246,0.45);  --kpi-shadow: 0 0 26px rgba(59,130,246,0.2); }
+.kpi-card[data-color="green"]  { --kpi-accent: var(--color-green);  --kpi-accent-light: var(--color-green-light);  --kpi-glow: rgba(34,197,94,0.16);   --kpi-border: rgba(34,197,94,0.45);   --kpi-shadow: 0 0 26px rgba(34,197,94,0.2); }
+.kpi-card[data-color="orange"] { --kpi-accent: var(--color-orange); --kpi-accent-light: var(--color-orange-light); --kpi-glow: rgba(245,158,11,0.16);  --kpi-border: rgba(245,158,11,0.45);  --kpi-shadow: 0 0 26px rgba(245,158,11,0.2); }
+.kpi-card[data-color="cyan"]   { --kpi-accent: var(--color-cyan);   --kpi-accent-light: var(--color-cyan-light);   --kpi-glow: rgba(6,182,212,0.16);   --kpi-border: rgba(6,182,212,0.45);   --kpi-shadow: 0 0 26px rgba(6,182,212,0.2); }
+.kpi-card[data-color="purple"] { --kpi-accent: var(--color-purple); --kpi-accent-light: var(--color-purple-light); --kpi-glow: rgba(168,85,247,0.16);  --kpi-border: rgba(168,85,247,0.45);  --kpi-shadow: 0 0 26px rgba(168,85,247,0.2); }
+.kpi-card[data-color="pink"]   { --kpi-accent: #f43f5e;             --kpi-accent-light: #fb7185;                    --kpi-glow: rgba(244,63,94,0.16);   --kpi-border: rgba(244,63,94,0.45);   --kpi-shadow: 0 0 26px rgba(244,63,94,0.2); }
+
+.kpi-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  z-index: 1;
+}
+
+.kpi-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--kpi-border, var(--border-color));
+  color: var(--kpi-accent, var(--color-blue));
+  box-shadow: 0 0 12px var(--kpi-glow, transparent);
+}
+
+.kpi-icon-wrap svg {
+  width: 17px;
+  height: 17px;
+}
+
+.kpi-label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.kpi-title {
+  font-size: 10.5px;
+  font-weight: var(--font-bold);
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-subtitle {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  z-index: 1;
+}
+
+.kpi-number {
+  font-size: 26px;
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.kpi-unit {
+  font-size: var(--text-md);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.kpi-sparkline {
+  width: 100%;
+  height: 34px;
+  display: block;
+  z-index: 1;
+}
+
+.kpi-sparkline path.spark-fill {
+  fill: url(#sparkGradient);
+  opacity: 0.35;
+}
+
+.kpi-sparkline path.spark-line {
+  fill: none;
+  stroke: var(--kpi-accent, var(--color-blue));
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px var(--kpi-glow, transparent));
+}
+
+.kpi-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  z-index: 1;
+}
+
+.kpi-trend-arrow {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.kpi-trend.up .kpi-trend-arrow,
+.kpi-trend.up .kpi-trend-value { color: var(--color-green); }
+
+.kpi-trend.down .kpi-trend-arrow,
+.kpi-trend.down .kpi-trend-value { color: var(--color-red); }
+
+.kpi-trend-value {
+  font-weight: var(--font-semibold);
+}
+
+.kpi-trend-label {
+  color: var(--text-muted);
+}
+
+/* ─── Card 7: Efficiency Score (gauge variant) ─── */
+.kpi-card--gauge {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.kpi-card--gauge .kpi-card-header {
+  width: 100%;
+}
+
+.efficiency-gauge-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  margin: 2px auto 0;
+  z-index: 1;
+}
+
+.efficiency-gauge-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.efficiency-gauge-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 7;
+}
+
+.efficiency-gauge-fill {
+  fill: none;
+  stroke: var(--color-green);
+  stroke-width: 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.6));
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.efficiency-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.efficiency-gauge-score {
+  font-size: 22px;
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.efficiency-gauge-max {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════
+   ROW: POWER QUALITY + TRENDS
+   ═══════════════════════════════════════ */
+
+.lm-row-quality {
+  display: grid;
+  grid-template-columns: 0.72fr 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ─── Section 3: Live Power Quality ─── */
+.gauge-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.arc-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.arc-gauge-label {
+  font-size: 11px;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.arc-gauge-label .unit {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+  letter-spacing: 0.02em;
+}
+
+.arc-gauge-svg-wrap {
+  position: relative;
+  width: 132px;
+  height: 100px;
+}
+
+.arc-gauge-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arc-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.arc-fill {
+  fill: none;
+  stroke: var(--color-green);
+  stroke-width: 9;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.55));
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arc-gauge--voltage .arc-fill {
+  stroke: var(--color-blue);
+  filter: drop-shadow(0 0 7px rgba(59, 130, 246, 0.55));
+}
+
+.arc-gauge--current .arc-fill {
+  stroke: var(--color-green);
+  filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.55));
+}
+
+.arc-gauge--power .arc-fill {
+  stroke: var(--color-orange);
+  filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.55));
+}
+
+.arc-gauge-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.arc-gauge-minmax {
+  display: flex;
+  justify-content: space-between;
+  width: 118px;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: -4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arc-gauge-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+/* ─── Status Cards Row ─── */
+.status-card-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  transition: all var(--transition-base);
+}
+
+.status-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-hover);
+}
+
+.status-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--color-green);
+}
+
+.status-card-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.status-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.status-card-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.status-card-value {
+  font-size: 12.5px;
+  font-weight: var(--font-semibold);
+  color: var(--color-green);
+  white-space: nowrap;
+}
+
+/* ─── Section 4: Real-Time Trends ─── */
+.trends-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.trend-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 3px;
+}
+
+.trend-toggle-btn {
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.trend-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.trend-toggle-btn.active {
+  background: var(--color-blue);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+}
+
+.trend-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.trend-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.trend-legend-swatch {
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+.trend-legend-swatch.voltage { background: var(--color-blue); box-shadow: 0 0 6px var(--color-blue); }
+.trend-legend-swatch.current { background: var(--color-green); box-shadow: 0 0 6px var(--color-green); }
+.trend-legend-swatch.power { background: var(--color-orange); box-shadow: 0 0 6px var(--color-orange); }
+
+.trend-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 262px;
+}
+
+/* ─── Section titles reused across panels ─── */
+.lm-panel-title-plain {
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+}

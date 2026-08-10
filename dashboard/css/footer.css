@@ -1,0 +1,97 @@
+@import url('variables.css');
+
+/* ─── Footer Status Bar ─── */
+.status-bar {
+  height: var(--footer-height);
+  min-height: var(--footer-height);
+  background: var(--bg-footer);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  z-index: 90;
+}
+
+.status-bar-left,
+.status-bar-center,
+.status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.status-bar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.status-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+}
+
+.status-bar-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.status-bar-item .value {
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+/* ─── Live Indicator ─── */
+.status-live {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.status-live .live-text {
+  color: var(--color-green);
+  font-weight: var(--font-bold);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+}
+
+.status-live .live-status {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* ─── Footer User Info (Alerts page variant) ─── */
+.footer-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.footer-user-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.footer-user-item .label {
+  color: var(--text-muted);
+}
+
+.footer-user-item .value {
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.footer-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-color);
+}
